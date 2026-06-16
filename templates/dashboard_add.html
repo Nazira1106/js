@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Yangilik qo'shish</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background-color: #f4f6f9; }
+        .sidebar { width: 220px; background: #10305b; color: white; height: 100vh; position: fixed; padding: 20px; }
+        .sidebar h2 { font-size: 20px; margin-bottom: 30px; text-align: center; }
+        .sidebar a { color: white; text-decoration: none; display: block; padding: 10px; margin-bottom: 10px; border-radius: 4px; }
+        .main-content { margin-left: 260px; padding: 40px; }
+        .form-box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); max-width: 600px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn-submit { background: #10305b; color: white; border: none; padding: 12px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-cancel { color: #666; text-decoration: none; margin-left: 15px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Dashboard</h2>
+        <a href="{% url 'home' %}">🏠 Saytga qaytish</a>
+        <a href="{% url 'dashboard_home' %}">📰 Yangiliklar</a>
+    </div>
+
+    <div class="main-content">
+        <h1>Yangi yangilik qo'shish</h1>
+        
+        <div class="form-box">
+            <form method="POST" action="" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label>Sarlavha</label>
+                    <input type="text" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Kategoriya</label>
+                    <select name="category" required>
+                        {% for cat in categories %}
+                            <option value="{{ cat.id }}">{{ cat.category_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Avtor (Muallif)</label>
+                    <select name="author" required>
+                        {% for auth in authors %}
+                            <option value="{{ auth.id }}">{{ auth.full_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Rasm yuklash</label>
+                    <input type="file" name="image" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label>Batafsil matni</label>
+                    <textarea name="description" rows="6" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Saqlash va chop etish</button>
+                <a href="{% url 'dashboard_home' %}" class="btn-cancel">Bekor qilish</a>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

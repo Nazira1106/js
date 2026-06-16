@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Boshqaruv Paneli</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background-color: #f4f6f9; }
+        .sidebar { width: 220px; background: #10305b; color: white; height: 100vh; position: fixed; padding: 20px; }
+        .sidebar h2 { font-size: 20px; margin-bottom: 30px; text-align: center; }
+        .sidebar a { color: white; text-decoration: none; display: block; padding: 10px; margin-bottom: 10px; border-radius: 4px; }
+        .sidebar a:hover, .sidebar a.active { background: #00bfff; color: #10305b; font-weight: bold; }
+        .main-content { margin-left: 260px; padding: 40px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .btn-add { background: #10305b; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #eee; color: #333; }
+        .btn-delete { color: red; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Dashboard</h2>
+        <a href="{% url 'home' %}">🏠 Saytga qaytish</a>
+        <a href="{% url 'dashboard_home' %}" class="active">📰 Yangiliklar</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h1>Yangiliklarni boshqarish</h1>
+            <a href="{% url 'dashboard_add' %}" class="btn-add">+ Yangilik qo'shish</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rasm</th>
+                    <th>Sarlavha</th>
+                    <th>Kategoriya</th>
+                    <th>Sana</th>
+                    <th>Harakat</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for yangilik in yangiliklar %}
+                <tr>
+                    <td>
+                        {% if yangilik.image %}
+                            <img src="{{ yangilik.image.url }}" width="60" height="40" style="object-fit: cover; border-radius: 4px;">
+                        {% else %}
+                            Noma'lum
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ yangilik.title|truncatechars:40 }}</strong></td>
+                    <td>{{ yangilik.category.category_name }}</td>
+                    <td>{{ yangilik.created_at|date:"d.m.Y" }}</td>
+                    <td>
+                        <a href="{% url 'dashboard_delete' yangilik.pk %}" class="btn-delete" onclick="return confirm('Rostdan ham o\'chirmoqchimisiz?')">❌ O'chirish</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 20px;">Hozircha yangiliklar yo'q.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

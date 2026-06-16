@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Ro'yxatdan o'tish</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f6f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .register-box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 320px; }
+        h2 { color: #10305b; text-align: center; margin-bottom: 25px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; font-size: 14px; }
+        .form-group input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #10305b; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        a { display: block; text-align: center; margin-top: 15px; color: #10305b; text-decoration: none; font-size: 14px; }
+        ul.errorlist { color: red; font-size: 13px; padding-left: 20px; margin: 5px 0; }
+        .helptext { display: none; } /* Djangoning hamma uzun qoidalarini yashirib qo'yamiz */
+    </style>
+</head>
+<body>
+
+    <div class="register-box">
+        <h2>Ro'yxatdan o'tish</h2>
+        
+       <form method="POST" action="">
+    {% csrf_token %}
+    
+    {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            <!-- widget_type-ga qarab ortiqcha cheklovlarni olib tashlaymiz -->
+            <input type="{% if 'password' in field.name %}password{% else %}text{% endif %}" 
+                   name="{{ field.html_name }}" 
+                   id="{{ field.auto_id }}" 
+                   style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+            {{ field.errors }}
+        </div>
+    {% endfor %}
+    
+    <button type="submit">Ro'yxatdan o'tish</button>
+</form>
+
+        <a href="{% url 'home' %}">⬅️ Bosh sahifaga qaytish</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kun.uz Clone</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f6f9; color: #333; }
+        header { background-color: #10305b; color: white; padding: 15px 0; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .header-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-size: 24px; font-weight: bold; letter-spacing: 1px; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; opacity: 0.9; transition: 0.3s; }
+        nav a:hover { opacity: 1; color: #00bfff; }
+        
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .section-title { color: #10305b; font-size: 28px; margin-bottom: 30px; position: relative; padding-bottom: 10px; }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 4px; background-color: #10305b; border-radius: 2px; }
+        
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px; }
+        .news-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; transition: transform 0.3s, box-shadow 0.3s; }
+        .news-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        
+        .news-image-wrapper { width: 100%; height: 200px; overflow: hidden; background-color: #e9ecef; }
+        .news-image { width: 100%; height: 100%; object-fit: cover; }
+        
+        .news-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        .news-meta { display: flex; gap: 10px; margin-bottom: 12px; font-size: 12px; align-items: center; }
+        .category-badge { background: #10305b; color: white; padding: 3px 10px; border-radius: 20px; font-weight: 600; text-transform: uppercase; }
+        .date-badge { color: #888; }
+        
+        .news-title { font-size: 18px; color: #10305b; margin: 0 0 12px 0; line-height: 1.4; font-weight: 700; }
+        .news-description { color: #555; font-size: 14px; line-height: 1.6; margin: 0 0 20px 0; flex-grow: 1; }
+        
+        .author-badge { font-size: 13px; color: #666; border-top: 1px solid #eee; padding-top: 12px; margin-top: auto; display: flex; align-items: center; gap: 5px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">YANGILIKLAR</div>
+            <nav>
+                <a href="#">O'zbekiston</a>
+                <a href="#">Jahon</a>
+                <a href="#">Iqtisodiyot</a>
+                <a href="#">Jamiyat</a>
+                <a href="#">Texnologiya</a>
+                <a href="{% url 'register' %}" style="background: #00bfff; padding: 5px 10px; border-radius: 4px; color: #10305b;">Ro'yxatdan o'tish</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">So'ngi Yangiliklar Lentasi</h2>
+
+        <form method="get" action="" style="margin-bottom:20px; display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" name="q" value="{{ q }}" placeholder="Qidiruv..." style="flex:1; min-width:200px; padding:8px 12px; border:1px solid #ccc; border-radius:6px;">
+            <button type="submit" style="padding:8px 16px; background:#10305b; color:white; border:none; border-radius:6px; cursor:pointer;">Qidirish</button>
+        </form>
+
+        <div class="news-grid">
+            {% for yangilik in yangiliklar %}
+                <div class="news-card">
+                    {% if yangilik.image %}
+                        <div class="news-image-wrapper">
+                            <img src="{{ yangilik.image.url }}" alt="{{ yangilik.title }}" class="news-image">
+                        </div>
+                    {% endif %}
+                    
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="category-badge">{{ yangilik.category.category_name }}</span>
+                            <span class="date-badge">📅 {{ yangilik.created_at|date:"H:i / d.m.Y" }}</span>
+                        </div>
+                       <h3 class="news-title">
+    <a href="{% url 'news_detail' yangilik.pk %}">
+        {{ yangilik.title }}
+    </a>
+</h3>
+                        <p class="news-description">{{ yangilik.description }}</p>
+                        <div class="author-badge">
+                            ✍️ <span>{{ yangilik.author.full_name }}</span>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Hozircha yangiliklar yo'q. Admin paneldan rasm yuklab yangilik qo'shing!</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

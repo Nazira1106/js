@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ yangilik.title }}</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; background-color: #f4f6f9; color: #333; }
+        header { background-color: #10305b; color: white; padding: 15px; text-align: center; }
+        .container { max-width: 800px; margin: 30px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .back-btn { display: inline-block; margin-bottom: 20px; color: #10305b; text-decoration: none; font-weight: bold; }
+        .meta { color: #888; font-size: 14px; margin-bottom: 20px; }
+        .meta span { margin-right: 15px; background: #e9ecef; padding: 4px 10px; border-radius: 4px; }
+        h1 { color: #10305b; margin-bottom: 20px; line-height: 1.4; }
+        img { width: 100%; max-height: 450px; object-fit: cover; border-radius: 8px; margin-bottom: 25px; }
+        p { font-size: 16px; line-height: 1.8; color: #444; text-align: justify; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>YANGILIKLAR PORTALI</h2>
+    </header>
+
+    <div class="container">
+        <a href="{% url 'home' %}" class="back-btn">⬅️ Ortga qaytish</a>
+        
+        <h1>{{ yangilik.title }}</h1>
+        
+        <div class="meta">
+            <span>📂 {{ yangilik.category.category_name }}</span>
+            <span>📅 {{ yangilik.created_at|date:"H:i / d.m.Y" }}</span>
+            <span>✍️ {{ yangilik.author.full_name }}</span>
+        </div>
+
+        {% if yangilik.image %}
+            <img src="{{ yangilik.image.url }}" alt="{{ yangilik.title }}">
+        {% endif %}
+
+        <p>{{ yangilik.description }}</p>
+    </div>
+
+</body>
+</html>
